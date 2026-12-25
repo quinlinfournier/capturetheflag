@@ -120,13 +120,14 @@ minetest.register_on_mods_loaded(function()
 
 	for _, name in pairs(ctf_modebase.modelist) do
 		if not ctf_modebase.modes[name].rounds then
-			ctf_settings.register("ctf_modebase:default_vote_"..name, {
-				type = "list",
-				description = S("Match count vote for the mode").." '"..HumanReadable(name).."'",
-				list = {HumanReadable(name).." - Ask", "0", "1", "2", "3", "4", "5"},
-				_list_map = {"ask", 0, 1, 2, 3, 4, 5},
-				default = "1", -- "Ask"
-			})
+			ctf_settings.register("ctf_modebase:skip_vote")
+			-- ctf_settings.register("ctf_modebase:default_vote_"..name, {
+			-- 	type = "list",
+			-- 	description = S("Match count vote for the mode").." '"..HumanReadable(name).."'",
+			-- 	list = {HumanReadable(name).." - Ask", "0", "1", "2", "3", "4", "5"},
+			-- 	_list_map = {"ask", 0, 1, 2, 3, 4, 5},
+			-- 	default = "1", -- "Ask"
+			-- })
 		end
 	end
 end)

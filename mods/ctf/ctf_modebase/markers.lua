@@ -1,12 +1,4 @@
 local blacklist = {
-	"ctf_ranged:smg",
-	"ctf_ranged:smg_loaded",
-	"ctf_ranged:rifle",
-	"ctf_ranged:rifle_loaded",
-	"ctf_ranged:sniper_magnum",
-	"ctf_ranged:sniper_magnum_loaded",
-	"ctf_mode_classes:ranged_rifle",
-	"ctf_mode_classes:ranged_rifle_loaded"
 }
 
 local S = minetest.get_translator(minetest.get_current_modname())

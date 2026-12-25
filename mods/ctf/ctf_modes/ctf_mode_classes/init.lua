@@ -45,7 +45,7 @@ custom_item_levels.pick   = prioritize_medic_paxel("pick"  )
 custom_item_levels.axe    = prioritize_medic_paxel("axe"   )
 custom_item_levels.shovel = prioritize_medic_paxel("shovel")
 
-ctf_modebase.register_mode("classes", {
+ctf_modebase.register_mode("classes",  {
 	treasures = {
 		["default:ladder_wood" ] = {                max_count = 20, rarity = 0.3, max_stacks = 5},
 		["default:torch"       ] = {                max_count = 20, rarity = 0.3, max_stacks = 5},
@@ -59,11 +59,6 @@ ctf_modebase.register_mode("classes", {
 		["default:shovel_steel"] = {rarity = 0.4, max_stacks = 2},
 		["default:axe_steel"   ] = {rarity = 0.4, max_stacks = 2},
 
-		["ctf_ranged:pistol_loaded"        ] = {rarity = 0.2 , max_stacks = 2},
-		["ctf_ranged:shotgun_loaded"       ] = {rarity = 0.05                },
-		["ctf_ranged:smg_loaded"           ] = {rarity = 0.05                },
-		-- ["ctf_ranged:sniper_magnum_loaded" ] = {rarity = 0.05                },
-
 		["ctf_map:unwalkable_dirt"  ] = {min_count = 5, max_count = 26, max_stacks = 1, rarity = 0.1},
 		["ctf_map:unwalkable_stone" ] = {min_count = 5, max_count = 26, max_stacks = 1, rarity = 0.1},
 		["ctf_map:unwalkable_cobble"] = {min_count = 5, max_count = 26, max_stacks = 1, rarity = 0.1},
@@ -71,19 +66,17 @@ ctf_modebase.register_mode("classes", {
 		["ctf_map:damage_cobble"    ] = {min_count = 5, max_count = 20, max_stacks = 2, rarity = 0.2},
 		["ctf_map:reinforced_cobble"] = {min_count = 5, max_count = 25, max_stacks = 2, rarity = 0.2},
 		["ctf_map:reinforced_glass"] = {min_count = 5, max_count = 10, max_stacks = 2, rarity = 0.2},
-		["ctf_landmine:landmine"         ] = {min_count = 1, max_count =  5, max_stacks = 1, rarity = 0.2},
+		
 
-		["ctf_ranged:ammo"    ] = {min_count = 3, max_count = 10, rarity = 0.3  , max_stacks = 2},
 		["ctf_healing:medkit" ] = {                               rarity = 0.08 , max_stacks = 2},
 
-		["ctf_grenades:frag" ] = {rarity = 0.1, max_stacks = 1},
 		["ctf_grenades:smoke"] = {rarity = 0.2, max_stacks = 2},
 		["ctf_grenades:poison"] = {rarity = 0.1, max_stacks = 2},
 	},
 	crafts = {
-		"ctf_ranged:ammo", "default:axe_mese", "default:axe_diamond", "default:shovel_mese", "default:shovel_diamond",
+		"default:axe_mese", "default:axe_diamond", "default:shovel_mese", "default:shovel_diamond",
 		"ctf_map:damage_cobble 5", "ctf_map:spike", "ctf_map:reinforced_cobble 2", "ctf_map:reinforced_glass 4",
-		"ctf_landmine:landmine", "default:coal_lump 4",
+		"default:coal_lump 4",
 	},
 	physics = {sneak_glitch = true, new_move = true},
 	blacklisted_nodes = {"default:apple"},

@@ -1,7 +1,7 @@
 <p align="center">
  <img width="100px" src="/menu/icon.png" align="center" alt="Capture the Flag" />
  <h1 align="center">Capture the Flag</h1>
- <p align="center">Combat the enemy with swords, guns, grenades, and more as you try to capture their flag before they capture yours!</p>
+ <p align="center">Combat the enemy with swords, grenades, and more as you try to capture their flag before they capture yours!</p>
 </p>
   <p align="center">
 	<a href="https://content.minetest.net/packages/rubenwardy/capturetheflag/">

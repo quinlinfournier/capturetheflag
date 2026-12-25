@@ -134,13 +134,6 @@ crafting.register_recipe({
 	always_known = true,
 })
 
--- Ammo
-crafting.register_recipe({
-	output = "ctf_ranged:ammo",
-	items  = { "default:steel_ingot 2", "default:coal_lump" },
-	always_known = false,
-})
-
 -- Coal Lumps x4
 crafting.register_recipe({
 	output = "default:coal_lump 4",

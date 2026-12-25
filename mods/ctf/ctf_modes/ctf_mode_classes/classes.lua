@@ -19,8 +19,6 @@ local class_props = {
 			"ctf_mode_classes:knight_sword",
 		},
 		disallowed_items = {
-			"ctf_ranged:rifle",
-			"ctf_ranged:smg",
 		},
 	},
 	support = {
@@ -34,9 +32,6 @@ local class_props = {
 			"default:cobble 99",
 		},
 		disallowed_items = {
-			"ctf_ranged:rifle",
-			"ctf_ranged:smg",
-			"ctf_ranged:shotgun",
 			"ctf_melee:",
 		},
 		disallowed_items_markup = {
@@ -46,14 +41,11 @@ local class_props = {
 	ranged = {
 		name = "Scout",
 		color = "orange",
-		description = S("Ranged class with a scoped rifle/grenade launcher and a scaling ladder for reaching high places"),
+		description = S("Ranged class and a scaling ladder for reaching high places"),
 		visual_size = vector.new(-0.1, 0.0, -0.1),
 		items = {
-			"ctf_mode_classes:ranged_rifle_loaded",
-			"ctf_mode_classes:scaling_ladder"
 		},
 		disallowed_items = {
-			"ctf_melee:",
 		},
 		disallowed_items_markup = {
 			["ctf_melee:"] = "default_tool_steelsword.png^ctf_modebase_group.png",
@@ -68,7 +60,6 @@ local class_props = {
 				"They heal upon killing their target"),
 		items = {
 			"ctf_melee:sword_steel",
-			"ctf_ranged:pistol_loaded",
 			"ctf_mode_classes:hunter_token",
 		},
 		disallowed_items = {}
@@ -195,65 +186,6 @@ ctf_melee.simple_register_sword("ctf_mode_classes:knight_sword", {
 	end,
 })
 
-
---
---- Ranged Gun
---
-
-local RANGED_COOLDOWN_TIME = 31
-local RANGED_ZOOM_MULT = 3
-
-local scoped = ctf_ranged.scoped
-ctf_ranged.simple_register_gun("ctf_mode_classes:ranged_rifle", {
-	type = "classes_rifle",
-	description = S("Scout Rifle") .. "\n" .. minetest.colorize("gold",
-		S("(Sneak/Run) + Rightclick to launch grenade (@1s cooldown), otherwise will toggle scope", RANGED_COOLDOWN_TIME)
-	),
-	texture = "ctf_mode_classes_ranged_rifle.png",
-	texture_overlay = "ctf_modebase_special_item.png^[transformFX",
-	wield_texture = "ctf_mode_classes_ranged_rifle.png",
-	fire_sound = "ctf_ranged_rifle",
-	rounds = 0,
-	range = 150,
-	damage = 50,
-	fire_interval = 0.8,
-	liquid_travel_dist = 4,
-	rightclick_func = function(itemstack, user, pointed)
-		local ctl = user:get_player_control()
-
-		if not ctl.sneak and not ctl.aux1 then
-			local uname = user:get_player_name()
-
-			if not ctl.zoom then
-				if scoped[uname] then
-					ctf_ranged.hide_scope(uname)
-				else
-					ctf_ranged.show_scope(uname, itemstack:get_name(), RANGED_ZOOM_MULT)
-				end
-			end
-
-			return
-		end
-		if ctf_teams.get(user) and not ctf_modebase.match_started then
-			local uname = user:get_player_name()
-			hud_events.new(uname, {
-				quick = true,
-				text = S("You cannot activate special abilities during build time!"),
-				color = "warning",
-			})
-			return
-		end
-		if itemstack:get_wear() == 0 then
-			grenades.throw_grenade("ctf_grenades:frag", 24, user)
-
-			local step = math.floor(65534 / RANGED_COOLDOWN_TIME)
-			ctf_modebase.update_wear.start_update(user:get_player_name(), "ctf_mode_classes:ranged_rifle_loaded", step, true)
-
-			itemstack:set_wear(65534)
-			return itemstack
-		end
-	end
-})
 
 --
 --- Scaling Ladder

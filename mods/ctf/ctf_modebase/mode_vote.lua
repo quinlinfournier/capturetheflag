@@ -1,4 +1,4 @@
-local VOTING_TIME = 30
+local VOTING_TIME = 1
 local MAX_ROUNDS = 5
 
 local timer = nil
